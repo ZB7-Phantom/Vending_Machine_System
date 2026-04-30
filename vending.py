@@ -10,20 +10,12 @@
 # - Loops
 
 
-def vending_machine():
-    print("Welcome to the vending machine!")
-    print("Select items you want to purchase. Enter 'done' when finished.")
-    while True:
-        display_items()
-        choice = select_item()
-        if choice == "done":
-            print("Thank you for purchasing from vendy!")
-            break
-        
-        item = get_choice(choice)
-        if item is not None:
-            print(f"Added {item['name']} to your cart.")
-            
+def  vendy():
+    print("Welcome to Vendy!")
+    display_items()
+    selected_item = get_item()
+    payment(selected_item)
+    
         
 # The machine will display available items and their prices
 
@@ -52,18 +44,35 @@ def display_items():
     
 
 # User will be asked to select an item
-def select_item():
-    choice = input("Please select an item by name: ").strip().lower()
-    return choice
+def get_item():
+    print("Select an item from the available options")
+    
+    while True:
+        select = input("Please what would you like to purchase: ").strip().lower()
+        if select == "done":
+            print("Thank you for using Vendy! Enjoy your purchase")
+            break
+        for item in items:
+            if select.strip().lower() == item["name"].lower():
+                print(f"{item['name']} has been added to your cart and the price is ${item['price']}.")
+                break
+        else:
+            print("Sorry, item not available.")
+            
+    return item
 
-# User's choice will be validated against available items
-def get_choice(choice):
-    for item in items:
-        if item["name"].lower() == choice:
-            print(f"You selected {item['name']}.")
-            return item    
-    print("Sorry, that item is not available.")
-    return None
+# User will be asked to insert money
+def payment(item):
+    price = item["price"]
+    
+    while True:
+        item_price = int(input("Please insert your money for purchase: "))
+        if item_price == price:
+            print(f"{item['name']} has been successfully purchased.")
+            break
+        else:
+            print("Insuffient funds! Please enter the correct price.")
             
+                    
             
-vending_machine()
+vendy()
