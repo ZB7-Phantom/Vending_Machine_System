@@ -12,49 +12,58 @@
 
 def vending_machine():
     print("Welcome to the vending machine!")
-    
-    
-
+    print("Select items you want to purchase. Enter 'done' when finished.")
+    while True:
+        display_items()
+        choice = select_item()
+        if choice == "done":
+            print("Thank you for purchasing from vendy!")
+            break
+        
+        item = get_choice(choice)
+        if item is not None:
+            print(f"Added {item['name']} to your cart.")
+            
+        
 # The machine will display available items and their prices
-# Users will be asked to select an item
+
+items = [
+    {"name": "Soda", "price": 1.50, "stock": 6},
+    {"name": "Chips", "price": 1.00, "stock": 10},
+    {"name": "Candy", "price": 0.75, "stock": 20},
+    {"name": "Water", "price": 1.00, "stock": 15},
+    {"name": "Pie", "price": 2.00, "stock": 5}
+]
+
 
 def display_items():
-    items = {
-        "soda": {"name": "Soda", "price": 1.50, "stock": 6},
-        "chips": {"name": "Chips", "price": 1.00, "stock": 10},
-        "candy": {"name": "Candy", "price": 0.75, "stock": 20},
-        "water": {"name": "Water", "price": 1.00, "stock": 15},
-        "pie": {"name": "Pie", "price": 2.00, "stock": 5}
-    }
+    print("Available items: \n")
+    # Tabular format
+    print(f"{'Name':<8} {'Price':<8} {'Stock':<5}")
+    print("-" * 25)
+
+
+    for item in items:
+        name = item["name"]
+        price = item["price"]
+        stock = item["stock"]
+        print(f"{name:<8} ${price:<8} {stock:<5}")
     
     
-    selected_items = []
-    while True:
-        print("\n These are the available items: ")
-        for item in items:
-            print(f"{item['name']}: ${item['price']}:")
+
+# User will be asked to select an item
+def select_item():
+    choice = input("Please select an item by name: ").strip().lower()
+    return choice
+
+# User's choice will be validated against available items
+def get_choice(choice):
+    for item in items:
+        if item["name"].lower() == choice:
+            print(f"You selected {item['name']}.")
+            return item    
+    print("Sorry, that item is not available.")
+    return None
             
-            select = input("Please what would you like to buy: ").strip().lower()
-            if select == "done":
-                print("Thank you for your purchase!")
-                break
-            elif select in selected_items:
-                selected_items.append([select])
-                print(f"You have selected {select}.")
-            else:
-                print(f"Sorry, we do not have {select} available.")
-                
- 
-# User will be asked to insert money
-# Machine will check if inserted money is enough for item
-# If enough, mahcine will dispense item and update stock
-# If not enough, machine will not dispense item and will ask for more money or cancel purchase
-               
-def payment():
-    print("Please insert your money for purchase.")
-    
-    
-    
-    
-    
+            
 vending_machine()
