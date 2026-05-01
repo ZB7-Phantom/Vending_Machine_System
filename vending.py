@@ -13,8 +13,11 @@
 def  vendy():
     print("Welcome to Vendy!")
     display_items()
-    selected_item = get_item()
-    payment(selected_item)
+    cart = get_item()
+    total = total_price(cart)
+    payment(total)
+    
+    
     
         
 # The machine will display available items and their prices
@@ -46,6 +49,7 @@ def display_items():
 # User will be asked to select an item
 def get_item():
     print("Select an item from the available options")
+    cart = []
     
     while True:
         select = input("Please what would you like to purchase: ").strip().lower()
@@ -55,23 +59,42 @@ def get_item():
         for item in items:
             if select.strip().lower() == item["name"].lower():
                 print(f"{item['name']} has been added to your cart and the price is ${item['price']}.")
+                cart.append(item)
                 break
         else:
             print("Sorry, item not available.")
             
-    return item
+
+    return cart
 
 # User will be asked to insert money
-def payment(item):
-    price = item["price"]
+def payment(total):
+    print(f"Your total price is ${total}.")
+    trials = 3
+    while trials > 0:
+        money = float(input("Insert your money for purchase: "))
+        
+        if money == total:
+            print("Purchase successful! Thank you for using Vendy.")
+            return
+        else: 
+            trials -= 1
+            print("Money is insufficient. Try again.")
+            
+    print("Purchase cancelled due to insuffienct funds.")
+            
+
+            
+
+# Machine calculates total price of multiple items
+def total_price(cart):
     
-    while True:
-        item_price = int(input("Please insert your money for purchase: "))
-        if item_price == price:
-            print(f"{item['name']} has been successfully purchased.")
-            break
-        else:
-            print("Insuffient funds! Please enter the correct price.")
+    total = 0
+    for item in cart:
+        total += item['price']
+    return total
+
+            
             
                     
             
